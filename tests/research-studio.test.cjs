@@ -127,7 +127,7 @@ test('research dossier retains audit trail, distinctions and honest limitations 
  let d=core.dossier(s,deps);
  for(const str of ['metadat::dat.hine1989','Learner interpretation','selected six rows','Peto','not certified','Risk difference','1995','Risk difference:'])assert.match(d,new RegExp(str,'i'));
  s.stats.selected=[1];assert.match(core.dossier(s,deps),/not yet calculable/i,'draft export should work with incomplete analysis');
- assert.match(d,/AllMeta handoff: study RD/);
+ assert.match(d,/Ahmad Meta handoff: study RD/);
 });
 function make(url='https://mahmood726-cyber.github.io/synthesis-courses/research-studio.html?lang=fr'){
  const dom=new JSDOM(load('research-studio.html'),{url,runScripts:'outside-only',pretendToBeVisual:true});
@@ -251,6 +251,7 @@ test('English Studio station is embedded from six modules across all existing 12
 });
 test('discoverability, honest research claims and source documentation are present',()=>{
  assert.match(load('index.html'),/href="research-studio.html"/);
+ assert.match(load('index.html'),/Ahmad Meta-analysis System \(AMS\)/);
  assert.match(load('mission-lab.html'),/href="research-studio.html"/);
  assert.match(load('ALLMETA_COURSE_INTEGRATION.md'),/checked against the GitHub default-branch catalog/);
  assert.match(load('research-studio.html'),/not a registered or complete living systematic review/i);

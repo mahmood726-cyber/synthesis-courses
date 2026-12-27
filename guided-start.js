@@ -157,9 +157,9 @@ $('exportNotes').addEventListener('click',()=>{
  }catch(e){$('exportFeedback').textContent='Download unavailable here; review the on-screen explanations instead.';}
 });
 $('resetStarter').addEventListener('click',()=>{
- if(!resetPending){resetPending=true;$('resetStarter').textContent='Confirm deletion of only these six answers';$('resetFeedback').textContent='Click again to clear this diagnostic; other course progress and AllMeta data stay unchanged.';return;}
+ if(!resetPending){resetPending=true;$('resetStarter').textContent='Confirm deletion of only these six answers';$('resetFeedback').textContent='Click again to clear this diagnostic; other course progress and Ahmad Meta data stay unchanged.';return;}
  data=empty();save();resetPending=false;$('resetStarter').textContent='Reset these six practice answers (two-click confirmation)';
- $('resetFeedback').textContent='Guided-start answers reset. Other Synthesis and AllMeta data remain unchanged.';
+ $('resetFeedback').textContent='Guided-start answers reset. Other Synthesis and Ahmad Meta data remain unchanged.';
  render();
 });
 render();

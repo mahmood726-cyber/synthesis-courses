@@ -1,6 +1,6 @@
 /* Synthesis Research Studio — offline-first teaching workflow.
  * Source data: metadat::dat.egger2001 and metadat::dat.hine1989.
- * Handoffs use AllMeta's documented ma-studies-v1 schema. No patient data.
+ * Handoffs use Ahmad Meta's documented ma-studies-v1 schema. No patient data.
  * This is NOT an independently registered clinical review, certification, or live search.
  */
 (function(root){
@@ -30,9 +30,9 @@ const CHALLENGES=Object.freeze([
  {id:'s1',skill:'screening',q:'Only an event-count row is available. Can it alone confirm that the original trial meets every prespecified eligibility requirement?',
   choices:['Yes; any archived row proves eligibility','No; retrieve and critically assess the original publication','Yes, if its reported death count is non-zero'],answer:1,
   explain:'Counts permit arithmetic but do not independently establish design, outcome definitions, follow-up or eligibility. An archive-row exercise is not a full-text systematic review.'},
- {id:'a1',skill:'analysis',q:'Hine mortality data are supplied as treatment-minus-control risk differences. Which null and scale should the AllMeta Workbench use?',
+ {id:'a1',skill:'analysis',q:'Hine mortality data are supplied as treatment-minus-control risk differences. Which null and scale should the Ahmad Meta Workbench use?',
   choices:['Log odds ratio, null 1','Risk difference on the identity scale, null 0','Risk ratio, null 0'],answer:1,
-  explain:'RD is a linear absolute risk contrast with null 0. AllMeta receives each verified study effect and standard error on that same identity scale; do not label it logOR.'},
+  explain:'RD is a linear absolute risk contrast with null 0. Ahmad Meta receives each verified study effect and standard error on that same identity scale; do not label it logOR.'},
  {id:'p1',skill:'protocol',q:'A new large historical trial changes the pooled estimate. Which eligibility policy is defensible?',
   choices:['Exclude the large trial if it weakens a favourite claim','Use a documented eligibility rule and show all justified sensitivity analyses','Keep only trials that are statistically significant'],answer:1,
   explain:'A protocol and transparent inclusion ledger precede interpretation. Large-trial influence itself is not proof of bias or ineligibility.'},
@@ -152,7 +152,7 @@ function dossier(st,deps){
  let results=null;
  try{results=hines(deps,st.stats.selected);}catch(e){/* Valid draft: effect not yet calculable. */}
  const lines=['# Synthesis Research Studio — learner-authored capstone (not certified)','',
-   'AllMeta links source: https://github.com/mahmood726-cyber/allmeta/blob/main/hub/projects.js',
+   'Ahmad Meta links source: https://github.com/mahmood726-cyber/allmeta/blob/main/hub/projects.js',
    'Training data: '+MAG_URL,'Statistical data: '+HINE_URL,
    'Archive-row screening is not a completed systematic review; snapshots are retrospective teaching selections.',
    '','## Prespecified protocol',...['pico','inclusion','outcome'].map(k=>k+': '+validText(st.protocol[k])),
@@ -168,7 +168,7 @@ function dossier(st,deps){
   'Selected Hine IDs: '+st.stats.selected.join(','),
   'Risk difference: '+(results?results.rd.toFixed(6)+', 95% CI '+results.lower.toFixed(6)+'–'+results.upper.toFixed(6):'not yet calculable (fewer than two selected studies)'),
   'R package source: metadat::dat.hine1989. Hine RD is NOT the magnesium Peto OR.',
-  'AllMeta handoff: study RD and standard errors on identity scale; null 0; outputs need separate inspection.','',
+  'Ahmad Meta handoff: study RD and standard errors on identity scale; null 0; outputs need separate inspection.','',
   '## Peer review and adaptive practice');
  for(const q of CHALLENGES)lines.push('- '+q.id+' ('+q.skill+'): learner response='+String(st.review.answers[q.id]??'not given')+'; correct='+String(st.review.answers[q.id]===q.answer));
  for(const item of recommend(st.review.misses))lines.push('- '+item.skill+': '+item.misses+' misconceptions; '+item.url);

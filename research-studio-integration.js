@@ -6,7 +6,7 @@
 'use strict';
 const slots=Object.freeze({1:'protocol',4:'screen',7:'living',8:'stats',9:'review',24:'capstone'});
 const labels={protocol:'Protocol before results',screen:'Two independent practice passes',
- living:'Historical evidence update',stats:'Reproduce effects using AllMeta',
+ living:'Historical evidence update',stats:'Reproduce effects using Ahmad Meta',
  review:'Peer-review courtroom',capstone:'Research capstone'};
 const m=location.pathname.match(/synthesis-course-([a-z]{2})\.html$/);
 const language=m?m[1]:'en';
@@ -29,7 +29,7 @@ function init(){
   eyebrow.textContent='RESEARCH STUDIO · REAL ARCHIVAL DATA · METHOD DECISIONS';eyebrow.style.fontWeight='900';
   const heading=document.createElement('h2');heading.textContent=labels[stage];heading.style.color='#124b59';
   const description=document.createElement('p');
-  description.textContent='Perform this stage of a real-data evidence-synthesis practicum. Record decisions, inspect original trial records, open the real AllMeta apps where appropriate, and build a source-linked capstone. Teaching snapshots are not a complete systematic review.';
+  description.textContent='Perform this stage of a real-data evidence-synthesis practicum. Record decisions, inspect original trial records, open the real Ahmad Meta apps where appropriate, and build a source-linked capstone. Teaching snapshots are not a complete systematic review.';
   const caveat=document.createElement('p');caveat.style.fontSize='.88rem';
   caveat.textContent=language==='en'?'English-language pilot; not clinical guidance or accredited assessment.':
     'English-only pilot. Not translated or professionally method-reviewed for '+language+'; provisional. The original translated lessons remain available.';

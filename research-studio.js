@@ -1,5 +1,5 @@
 /* Synthesis Research Studio UI. Client-side educational casework.
- * AllMeta is a separately deployed project. Only approved ma-studies-v1
+ * Ahmad Meta is a separately deployed project. Only approved ma-studies-v1
  * write operations are performed when both projects share an origin.
  */
 (function(){
@@ -187,23 +187,23 @@ $('stageAllMeta').addEventListener('click',()=>{
  try{
   const payload=core.busPayload(deps,ids());
   const result=core.stageBus(localStorage,location.hostname,location.pathname,false,payload);
-  if(result.code==='different-origin'){status('handoffFeedback','These pages do not currently share the expected GitHub Pages origin. Nothing was written. Download the CSV and import it manually into AllMeta.');return;}
+  if(result.code==='different-origin'){status('handoffFeedback','These pages do not currently share the expected GitHub Pages origin. Nothing was written. Download the CSV and import it manually into Ahmad Meta.');return;}
   let done=result;
   if(result.code==='occupied'){
    let count='an existing project';
    try{const prior=JSON.parse(localStorage.getItem(core.BUS_KEY));if(Array.isArray(prior.studies))count=prior.studies.length+' existing rows';}catch(_){}
-   const allow=window.confirm('AllMeta shared study bus already contains '+count+'. REPLACE ONLY that AllMeta bus dataset with '+payload.studies.length+' source-verified Hine risk-difference rows? Other local projects may depend on it. Cancel to preserve all existing data.');
-   if(!allow){status('handoffFeedback','Nothing changed in AllMeta. You can download the CSV instead.');return;}
+   const allow=window.confirm('Ahmad Meta shared study bus already contains '+count+'. REPLACE ONLY that Ahmad Meta bus dataset with '+payload.studies.length+' source-verified Hine risk-difference rows? Other local projects may depend on it. Cancel to preserve all existing data.');
+   if(!allow){status('handoffFeedback','Nothing changed in Ahmad Meta. You can download the CSV instead.');return;}
    done=core.stageBus(localStorage,location.hostname,location.pathname,true,payload);
   }
   status('handoffFeedback',done.ok?
-   'Staged '+done.count+' Hine RD rows using AllMeta’s documented ma-studies-v1 format on the shared origin. In AllMeta, choose “Load from bus”, set effect label “Risk difference” and null 0, then separately verify the model and output.':
+   'Staged '+done.count+' Hine RD rows using Ahmad Meta’s documented ma-studies-v1 format on the shared origin. In Ahmad Meta, choose “Load from bus”, set effect label “Risk difference” and null 0, then separately verify the model and output.':
    'Unable to stage studies ('+done.code+'). Nothing was claimed transferred; use the downloadable CSV.');
- }catch(e){status('handoffFeedback','Unable to stage effects: '+e.message+'. The AllMeta bus was not intentionally overwritten; download CSV instead.');}
+ }catch(e){status('handoffFeedback','Unable to stage effects: '+e.message+'. The Ahmad Meta bus was not intentionally overwritten; download CSV instead.');}
 });
 $('downloadCSV').addEventListener('click',()=>{
  try{download(core.handoffCsv(deps,ids()),'synthesis-hine-risk-difference-study-effects.csv','text/csv;charset=utf-8');
-  status('handoffFeedback','Study-level CSV export requested: label, RD estimate, and standard error. For AllMeta use identity effect scale and null 0.');}
+  status('handoffFeedback','Study-level CSV export requested: label, RD estimate, and standard error. For Ahmad Meta use identity effect scale and null 0.');}
  catch(e){status('handoffFeedback','Choose at least two valid studies. Browser download failed or CSV data unavailable.');}
 });
 function renderReview(){
@@ -270,9 +270,9 @@ $('exportDossier').addEventListener('click',()=>{
  catch(e){status('capstoneFeedback','Unable to export dossier: '+e.message);}
 });
 $('resetStudio').addEventListener('click',()=>{
- if(!resetPending){resetPending=true;$('resetStudio').textContent='Confirm reset — lose THIS studio draft';status('resetFeedback','Select again to clear only the Research Studio draft. AllMeta study bus and other course progress will not be cleared.');return;}
+ if(!resetPending){resetPending=true;$('resetStudio').textContent='Confirm reset — lose THIS studio draft';status('resetFeedback','Select again to clear only the Research Studio draft. Ahmad Meta study bus and other course progress will not be cleared.');return;}
  st=core.fresh();resetPending=false;persist();$('resetStudio').textContent='Reset Research Studio draft (two-click confirmation)';
- status('resetFeedback','Research Studio practice draft reset. The AllMeta bus and other course progress were not changed.');
+ status('resetFeedback','Research Studio practice draft reset. The Ahmad Meta bus and other course progress were not changed.');
  renderAll();
 });
 function renderAll(){renderProtocol();renderScreen();renderLiving();renderStats();renderApps();renderReview();renderCapstone();progress();}

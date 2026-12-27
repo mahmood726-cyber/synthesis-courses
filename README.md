@@ -2,6 +2,8 @@
 
 Free, open-access interactive training in evidence synthesis and meta-analysis.
 
+The Synthesis Course Collection teaches methods used in the **Ahmad Meta-analysis System (AMS)**: PSX for paper-based search, screening and extraction, and [Ahmad Meta](https://mahmood726-cyber.github.io/allmeta/) (formerly AllMeta) for statistical analysis. Existing course links and titles are retained.
+
 **Live site:** https://mahmood726-cyber.github.io/synthesis-courses/
 
 ## What's inside
